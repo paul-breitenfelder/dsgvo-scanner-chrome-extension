@@ -67,6 +67,7 @@
           </ol>
 
           <h3>Welche Rohdaten erfasst werden</h3>
+          <div class="table-scroll" role="region" aria-label="Tabelle: Erfasste Rohdaten" tabindex="0">
           <table>
             <thead><tr><th>Quelle</th><th>Was ausgelesen wird</th></tr></thead>
             <tbody>
@@ -80,9 +81,11 @@
               <tr><td>HTTP-Header</td><td>Ein erneuter Abruf derselben Seite liefert Referrer-Policy, HSTS und X-Powered-By.</td></tr>
             </tbody>
           </table>
+          </div>
 
           <h2 id="score">Datenschutz-Score</h2>
           <p>Jeder Befund hat einen von vier Schweregraden. Der Score startet bei 100 und sinkt mit jedem kritischen Befund und jeder Warnung.</p>
+          <div class="table-scroll" role="region" aria-label="Tabelle: Schweregrade" tabindex="0">
           <table>
             <thead><tr><th>Schweregrad</th><th>Abzug</th><th>Bedeutung</th></tr></thead>
             <tbody>
@@ -92,10 +95,12 @@
               <tr><td>OK</td><td>0</td><td>Prüfung bestanden</td></tr>
             </tbody>
           </table>
+          </div>
           <p>Gibt es mindestens einen kritischen Befund, liegt der Score höchstens bei 69. Die Einstufung: ab 85 „Gut“, ab 60 „Verbesserungswürdig“, darunter „Kritisch“. Der Score ist eine Orientierung für die Dringlichkeit, keine rechtliche Bewertung.</p>
 
           <h2 id="einwilligungsstatus">Einwilligungsstatus</h2>
           <p>Ob ein Dienst zu früh lädt, hängt davon ab, ob der Besucher schon eingewilligt hat. Der Scanner erkennt deshalb zuerst den Zustand der Seite und passt die Schweregrade daran an.</p>
+          <div class="table-scroll" role="region" aria-label="Tabelle: Einwilligungsstatus" tabindex="0">
           <table>
             <thead><tr><th>Status</th><th>Woran er erkannt wird</th><th>Auswirkung</th></tr></thead>
             <tbody>
@@ -105,6 +110,7 @@
               <tr><td>Kein Consent-Tool erkannt</td><td>Weder Banner noch Tool</td><td>Einwilligungspflichtige Dienste sind kritisch.</td></tr>
             </tbody>
           </table>
+          </div>
 
           <figure class="doc-figure doc-figure-popup">
             <img src="/img/doku/popup-gespeichert.webp" width="420" height="363" alt="Popup mit Datenschutz-Score 88 (Gut) und dem grünen Hinweis „Entscheidung bereits gespeichert“, gefunden: Cookie „CookieConsent“ (Cookiebot)" loading="lazy" decoding="async">
@@ -179,6 +185,7 @@
 
           <h3 id="drittanbieter">4. Drittanbieter-Dienste</h3>
           <p>Jede Adresse auf einer fremden Domain wird mit den Mustern der Signatur-Datenbank verglichen. Für einige Dienste (etwa selbst gehostetes Matomo) zählt auch die eigene Domain. Steht nur Tracking-Code im Quelltext, ohne dass eine Anfrage erkannt wurde, gibt es einen Hinweis: Das Consent-Tool blockiert ihn vermutlich.</p>
+          <div class="table-scroll" role="region" aria-label="Tabelle: Dienst-Kategorien" tabindex="0">
           <table>
             <thead><tr><th>Kategorie</th><th>Beispiele</th><th>Ohne Einwilligung geladen</th></tr></thead>
             <tbody>
@@ -193,6 +200,7 @@
               <tr><td>Datensparsame Analyse</td><td>Plausible, Umami, Fathom, Pirsch, Koko, Burst</td><td>Hinweis</td></tr>
             </tbody>
           </table>
+          </div>
           <p>Ist bereits eine Einwilligung gespeichert, werden diese Befunde zu Hinweisen. Domains, die keinem bekannten Dienst zugeordnet werden können, erscheinen gesammelt als Hinweis mit Anzahl der Anfragen.</p>
           <blockquote class="zitat">
             <p>„Die betroffene Person hat ihre Einwilligung zu der Verarbeitung der sie betreffenden personenbezogenen Daten für einen oder mehrere bestimmte Zwecke gegeben“</p>
@@ -292,6 +300,7 @@
           </blockquote>
 
           <h2 id="berechtigungen">Berechtigungen und Datenschutz</h2>
+          <div class="table-scroll" role="region" aria-label="Tabelle: Berechtigungen" tabindex="0">
           <table>
             <thead><tr><th>Berechtigung</th><th>Wofür</th></tr></thead>
             <tbody>
@@ -302,6 +311,7 @@
               <tr><td>Optionaler Host-Zugriff</td><td>Wird erst bei „Erweiterte Analyse“ oder „Erstbesuch simulieren“ abgefragt, und nur für die Domain der Seite und ihre Drittanbieter</td></tr>
             </tbody>
           </table>
+          </div>
           <p>Die Erweiterung sendet keine Daten an einen Server und enthält kein Tracking. Das Spendenformular von Ko-fi lädt erst, wenn du auf „Tool unterstützen“ klickst. Der Quellcode ist <a href="https://github.com/paul-breitenfelder/dsgvo-scanner-chrome-extension" rel="noopener">öffentlich auf GitHub</a> (GPL-3.0).</p>
 
           <h2 id="bericht">Bericht und Export</h2>
