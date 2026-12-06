@@ -154,8 +154,9 @@ h2 { font-size: 32px; font-weight: 650; }
 .video-frame video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
 
 /* FAQ: aufklappbar ohne JavaScript (details/summary), Trennlinien statt Boxen */
-.faq { margin-top: 40px; border-top: 1px solid var(--border); }
-.faq-item { border-bottom: 1px solid var(--border); }
+.faq { margin-top: 40px; }
+/* Trennlinien nur zwischen den Fragen, nicht über der ersten und unter der letzten */
+.faq-item + .faq-item { border-top: 1px solid var(--border); }
 .faq-item summary {
   list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 24px;
   padding: 22px 0; font-size: 18px; font-weight: 650; color: var(--heading);
