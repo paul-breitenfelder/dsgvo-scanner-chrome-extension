@@ -337,6 +337,7 @@ h2 { font-size: 32px; font-weight: 650; }
   font-size: 15px; font-weight: 500; color: var(--muted); transition: color .15s, background-color .15s;
 }
 .main-nav a:hover { color: var(--heading); background: var(--surface-subtle); }
+.main-nav .nav-extern { display: inline-block; margin-left: 4px; vertical-align: 1px; opacity: .7; }
 .main-nav a[aria-current="page"] { color: var(--accent); background: var(--accent-subtle); }
 
 /* Mobile Navigation: Hamburger rechts neben dem Button, öffnet ein Vollbild-Menü.
@@ -508,7 +509,9 @@ h2 { font-size: 32px; font-weight: 650; }
   .nav-input:checked ~ .main-nav a:nth-child(2), .nav-input:checked ~ .main-nav a:nth-child(2)::after { transition-delay: .24s; }
   .nav-input:checked ~ .main-nav a:nth-child(3), .nav-input:checked ~ .main-nav a:nth-child(3)::after { transition-delay: .30s; }
   .nav-input:checked ~ .main-nav a:nth-child(4), .nav-input:checked ~ .main-nav a:nth-child(4)::after { transition-delay: .36s; }
-  .nav-input:checked ~ .main-nav a:nth-child(n+5), .nav-input:checked ~ .main-nav a:nth-child(n+5)::after { transition-delay: .42s; }
+  .nav-input:checked ~ .main-nav a:nth-child(5), .nav-input:checked ~ .main-nav a:nth-child(5)::after { transition-delay: .42s; }
+  .nav-input:checked ~ .main-nav a:nth-child(n+6), .nav-input:checked ~ .main-nav a:nth-child(n+6)::after { transition-delay: .48s; }
+  .main-nav .nav-extern { width: 16px; height: 16px; margin-left: 8px; vertical-align: 2px; }
   :root:has(#nav-toggle:checked) { overflow: hidden; }
 }
 @media (max-width: 720px) {

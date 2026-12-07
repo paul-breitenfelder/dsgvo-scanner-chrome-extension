@@ -48,7 +48,10 @@ cpSync(sv + 'chunks', 'dist/admin/chunks', { recursive: true, filter: (p) => !p.
 
 const LOGO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4.5 5.5v5.8c0 4.6 3.1 8.8 7.5 10.2 4.4-1.4 7.5-5.6 7.5-10.2V5.5L12 2.5Z" fill="currentColor"/><path d="m8.6 12.2 2.4 2.4 4.6-4.8" fill="none" stroke="var(--on-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-const NAV = [['home', '/', 'Home'], ['doku', '/dokumentation', 'Dokumentation'], ['blog', '/blog', 'Blog'], ['ueber', '/ueber', 'Über'], ['kontakt', '/kontakt', 'Kontakt']];
+const REPO_URL = 'https://github.com/paul-breitenfelder/dsgvo-scanner-chrome-extension';
+// Vierter Wert = externer Link (öffnet im selben Tab, mit Pfeil-Symbol)
+const NAV = [['home', '/', 'Home'], ['doku', '/dokumentation', 'Dokumentation'], ['blog', '/blog', 'Blog'], ['ueber', '/ueber', 'Über'], ['kontakt', '/kontakt', 'Kontakt'], ['github', REPO_URL, 'GitHub', true]];
+const EXTERN_ICON = '<svg class="nav-extern" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M5 3h8v8M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 const header = (active) => `<a class="skip" href="#inhalt">Zum Inhalt springen</a>
   <header class="top">
@@ -59,7 +62,9 @@ const header = (active) => `<a class="skip" href="#inhalt">Zum Inhalt springen</
       </a>
       <input type="checkbox" id="nav-toggle" class="nav-input" aria-controls="hauptmenu">
       <nav class="main-nav" id="hauptmenu" aria-label="Hauptnavigation">
-        ${NAV.map(([key, href, label]) => `<a href="${href}"${key === active ? ' aria-current="page"' : ''}>${label}</a>`).join('\n        ')}
+        ${NAV.map(([key, href, label, extern]) => extern
+          ? `<a href="${href}" rel="noopener">${label}${EXTERN_ICON}<span class="sr-only"> (externer Link)</span></a>`
+          : `<a href="${href}"${key === active ? ' aria-current="page"' : ''}>${label}</a>`).join('\n        ')}
       </nav>
       <a class="btn btn-sm" href="${esc(allgemein.store_url)}">${esc(landing.hero.button)}</a>
       <label for="nav-toggle" class="nav-burger"><span></span><span></span><span></span><span class="sr-only">Menü</span></label>
@@ -98,7 +103,7 @@ const organisation = () => ({
   '@context': 'https://schema.org', '@type': 'Organization', '@id': ORG_ID(), name: 'DSGVO-Scanner', url: `${SITE}/`,
   logo: { '@type': 'ImageObject', url: `${SITE}/favicon-192.png`, width: 192, height: 192 },
   email: anbieter.email, founder: { '@type': 'Person', name: anbieter.inhaber },
-  sameAs: [allgemein.store_url, 'https://github.com/paul-breitenfelder/dsgvo-scanner-chrome-extension'],
+  sameAs: [allgemein.store_url, REPO_URL],
 });
 const brotkrumen = (name, path) => ({
   '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
