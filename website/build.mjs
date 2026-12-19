@@ -95,6 +95,7 @@ const head = (path, { bild } = {}) => [
   '<meta property="og:locale" content="de_DE">',
   `<meta property="og:url" content="${SITE}${path}">`,
   bild && `<meta property="og:image" content="${SITE}${esc(bild)}">`,
+  '<script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>',
 ].filter(Boolean).join('\n  ');
 
 // Strukturierte Daten: eine Organisation, auf die alle Seiten per @id verweisen
